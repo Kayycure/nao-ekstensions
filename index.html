@@ -3,523 +3,573 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex, nofollow" />
-  <title>NAO EXTENSIONS</title>
+  <title>NAO Extensions — Clan Nara Onyx</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #140220;
+      --bg-dark: #14021e;
       --bg-mid: #250335;
-      --border: rgba(226, 200, 255, 0.22);
-      --text: #f8f4ff;
-      --muted: #d8c8ec;
-      --ok: #4ade80;
-      --grad-soft: linear-gradient(135deg, rgba(168, 85, 247, 0.34), rgba(88, 28, 135, 0.44));
-      --grad-solid: linear-gradient(135deg, #9333ea 0%, #581c87 100%);
+      --bg-plum: #301945;
+      --accent: #a855f7;
+      --accent-soft: #c084fc;
+      --glass-bg: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --text-main: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.78);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background: radial-gradient(circle at 50% 0%, #4c1d75 0%, var(--bg-mid) 35%, var(--bg-dark) 100%);
+      color: var(--text-main);
       min-height: 100vh;
-      background-color: var(--bg-dark);
-      color: var(--text);
-      padding: 14px 10px 44px;
-      position: relative;
       overflow-x: hidden;
+      position: relative;
+      padding-bottom: 48px;
     }
 
-    .bg-backdrop {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: -1;
-      background:
-        radial-gradient(ellipse 90% 42% at 50% 8%, rgba(196, 148, 255, 0.46), rgba(107, 45, 179, 0.16) 58%, transparent 78%),
-        linear-gradient(180deg, #4b2082 0%, #2c0b46 28%, var(--bg-mid) 56%, var(--bg-dark) 100%);
-    }
-
+    /* Background Decorative Waves (statis & halus) */
     .bg-waves {
       position: fixed;
       inset: 0;
-      width: 100vw;
-      height: 100vh;
       pointer-events: none;
       z-index: 0;
+      opacity: 0.25;
+      background-image:
+        radial-gradient(ellipse 80% 35% at 50% 25%, rgba(168, 85, 247, 0.35), transparent 70%),
+        radial-gradient(ellipse 60% 30% at 15% 75%, rgba(139, 92, 246, 0.2), transparent 70%),
+        radial-gradient(ellipse 60% 30% at 85% 65%, rgba(192, 132, 252, 0.18), transparent 70%);
     }
 
-    .wrap {
-      position: relative;
-      z-index: 1;
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between;
-      background: rgba(48, 25, 69, 0.45); border: 1px solid var(--border);
-      border-radius: 12px; padding: 8px 12px; margin-bottom: 14px; font-size: 12px;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-    }
-
-    .hero {
-      position: relative;
-      text-align: center;
-      padding: 8px 4px 16px;
-      margin-bottom: 10px;
-      overflow: hidden;
-      border-radius: 22px;
-    }
-
-    .hero-deco {
-      position: absolute;
-      inset: 0;
+    .container {
       width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .hero > *:not(.hero-deco) {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 14px 16px;
       position: relative;
       z-index: 1;
     }
 
-    .character-layer {
+    /* Top Bar */
+    .topbar {
       display: flex;
-      justify-content: center;
+      justify-content: space-between;
       align-items: center;
-      margin-bottom: 10px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      margin-bottom: 18px;
     }
 
-    .character-img {
-      width: auto;
-      max-width: 100%;
-      max-height: 220px;
-      object-fit: contain;
-      filter: drop-shadow(0 16px 28px rgba(10, 0, 24, 0.68));
-      pointer-events: none;
-    }
-
-    .tag {
-      display: inline-block;
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.4px;
-      padding: 3.5px 11px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, rgba(168, 85, 247, 0.14), rgba(48, 25, 69, 0.26));
-      border: 1px solid rgba(226, 200, 255, 0.22);
-      color: rgba(243, 232, 255, 0.88);
-      margin-bottom: 9px;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-    }
-
-    h1 {
-      font-size: 19px;
-      line-height: 1.25;
-      margin-bottom: 12px;
-      color: rgba(248, 244, 255, 0.94);
+    .topbar-brand {
+      font-size: 14px;
       font-weight: 800;
+      letter-spacing: 0.6px;
     }
 
-    .hl-purple { color: rgba(206, 158, 255, 0.92); }
+    .topbar-tag {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
 
-    .cta-group {
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 8px 0 22px;
+    }
+
+    .hero-img-wrap {
+      width: 240px;
+      height: 240px;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: float 4.5s ease-in-out infinite;
+    }
+
+    .hero-img-wrap img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 24px rgba(168, 85, 247, 0.35));
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    .author-pill {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 18px;
+    }
+
+    .hero-title span {
+      color: var(--accent-soft);
+    }
+
+    /* Action Buttons */
+    .hero-actions {
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      max-width: 316px;
-      margin: 0 auto 12px;
+      gap: 10px;
+      width: 100%;
     }
 
-    .cta-btn {
-      display: flex;
+    .btn {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      color: #fff;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 8px 14px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-size: 12px;
-      font-weight: 700;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform 0.18s ease, background 0.2s ease, border-color 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
-    .cta-primary {
-      background: var(--grad-soft);
-      color: #f8f4ff;
-      border: 1px solid rgba(216, 180, 254, 0.45);
+    .btn:active {
+      transform: scale(0.98);
     }
 
-    .cta-secondary {
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.28);
+    .btn-primary {
+      background: linear-gradient(135deg, rgba(147, 51, 234, 0.72), rgba(107, 33, 168, 0.72));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
 
-    /* 3 kotak persegi lebih kecil & seimbang */
-    .stats {
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    /* 3 Kotak Statistik — Sejajar dengan Chat with Me & Angka Lebih Besar */
+    .stats-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      max-width: 248px;
-      margin: 0 auto;
-    }
-
-    .stat {
-      aspect-ratio: 1 / 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(
-        155deg,
-        rgba(192, 132, 252, 0.10) 0%,
-        rgba(37, 3, 53, 0.12) 100%
-      );
-      border: 1px solid rgba(226, 200, 255, 0.24);
-      border-radius: 11px;
-      padding: 5px;
-      backdrop-filter: blur(3px) saturate(130%);
-      -webkit-backdrop-filter: blur(3px) saturate(130%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
-    }
-    .stat strong { display: block; font-size: 14px; line-height: 1.05; }
-    .stat span { font-size: 8.5px; color: var(--muted); margin-top: 2px; }
-
-    .catalog-wrap {
-      position: relative;
-      border-radius: 20px;
-      padding: 4px;
-    }
-
-    .grid {
-      position: relative;
-      z-index: 1;
-      display: grid;
-      grid-template-columns: 1fr;
       gap: 10px;
+      width: 100%;
+      margin-top: 14px;
     }
 
-    .card {
-      background: linear-gradient(
-        155deg,
-        rgba(168, 85, 247, 0.09) 0%,
-        rgba(48, 25, 69, 0.18) 55%,
-        rgba(20, 2, 32, 0.22) 100%
-      );
-      border: 1px solid rgba(226, 200, 255, 0.22);
-      border-radius: 14px;
-      padding: 12px;
+    .stat-card {
+      padding: 14px 8px;
+      border-radius: 16px;
+      text-align: center;
+      background: var(--glass-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--glass-border);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .stat-card:hover {
+      border-color: rgba(192, 132, 252, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .stat-number {
+      font-size: 26px; /* Diperbesar agar tegas & ideal */
+      font-weight: 800;
+      line-height: 1.1;
+      color: #ffffff;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 500;
+      margin-top: 4px;
+      color: var(--text-muted);
+    }
+
+    /* Extension Cards List (1 Kolom Vertikal) */
+    .extensions-section {
       display: flex;
       flex-direction: column;
-      gap: 7px;
-      min-width: 0;
-      backdrop-filter: blur(6px) saturate(125%);
-      -webkit-backdrop-filter: blur(6px) saturate(125%);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      gap: 14px;
+      margin-top: 8px;
     }
 
-    .card-head {
+    .ext-card {
+      padding: 18px;
+      border-radius: 20px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .ext-card:hover {
+      border-color: rgba(192, 132, 252, 0.4);
+    }
+
+    .ext-header {
       display: flex;
-      align-items: flex-start;
       justify-content: space-between;
-      gap: 8px;
+      align-items: flex-start;
+      gap: 12px;
     }
 
-    .icon-box {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: rgba(37, 3, 53, 0.22);
-      border: 1px solid rgba(226, 200, 255, 0.20);
+    /* Kotak Transparan & Foto Extension Diperbesar */
+    .ext-icon {
+      width: 64px;
+      height: 64px;
+      padding: 6px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 2px;
+      overflow: hidden;
       flex-shrink: 0;
     }
 
-    .icon { width: 100%; height: 100%; border-radius: 8px; object-fit: cover; }
+    .ext-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 12px;
+    }
 
-    .meta-pills {
+    .ext-badges {
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 4px;
-      min-width: 0;
+      gap: 8px;
     }
 
-    .pill {
-      font-size: 10px;
+    /* Official NAO Diperbesar */
+    .badge-official {
+      font-size: 12.5px;
       font-weight: 700;
-      padding: 3px 9px;
+      padding: 5px 13px;
       border-radius: 999px;
-      background: var(--grad-soft);
-      border: 1px solid rgba(216, 180, 254, 0.40);
-      color: #f8f4ff;
+      color: #ffffff;
+      background: rgba(126, 34, 206, 0.48);
+      border: 1px solid rgba(192, 132, 252, 0.45);
       white-space: nowrap;
     }
 
-    .status {
+    /* Status On Diperbesar */
+    .badge-status {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 2.5px 9px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.10);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #f8f4ff;
+      gap: 6px;
+      color: #ecfdf5;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       white-space: nowrap;
     }
 
-    .dot {
-      width: 7px;
-      height: 7px;
+    .status-dot {
+      width: 8px;
+      height: 8px;
       border-radius: 50%;
-      background: var(--ok);
-      flex-shrink: 0;
-    }
-    .dot.off { background: #94a3b8; }
-
-    .name { font-size: 14.5px; font-weight: 800; line-height: 1.2; }
-    .by { font-size: 10.5px; color: var(--muted); }
-    .desc {
-      font-size: 11.5px;
-      color: var(--muted);
-      line-height: 1.4;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      background: #4ade80;
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.8);
     }
 
-    .type-badge {
-      align-self: flex-start;
-      font-size: 9.5px;
-      padding: 2.5px 8px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border);
+    .ext-title {
+      font-size: 20px;
+      font-weight: 800;
+      margin-top: 12px;
+      color: #ffffff;
     }
 
-    .btns {
+    .ext-author {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Deskripsi Diperbesar */
+    .ext-desc {
+      font-size: 14.5px;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 12px 0 12px;
+    }
+
+    .ext-tag {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      margin-bottom: 14px;
+    }
+
+    .ext-actions {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6px;
-      margin-top: 4px;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
     }
 
-    .btn, .btn-link {
+    .btn-card {
+      padding: 10px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #ffffff;
+      text-decoration: none;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6.5px 6px;
-      font-size: 10px;
-      font-weight: 700;
-      text-decoration: none;
+      gap: 6px;
       cursor: pointer;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: transform 0.15s ease, opacity 0.2s ease;
     }
 
-    .btn svg, .btn-link svg { width: 11.5px; height: 11.5px; flex-shrink: 0; }
+    .btn-card:active {
+      transform: scale(0.97);
+    }
 
     .btn-copy {
-      background: var(--grad-solid);
+      background: linear-gradient(135deg, #7e22ce, #581c87);
+    }
+
+    .btn-source {
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .btn-visit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+    }
+
+    .btn-visit:hover {
+      color: var(--accent-soft);
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: rgba(48, 25, 69, 0.95);
+      border: 1px solid rgba(192, 132, 252, 0.5);
       color: #ffffff;
-      border-color: rgba(216, 180, 254, 0.55);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 99;
     }
 
-    .btn-link {
-      background: rgba(255, 255, 255, 0.09);
-      color: var(--text);
-    }
-
-    .btn-full {
-      grid-column: 1 / -1;
-      background: transparent;
-      border-color: transparent;
-      padding: 4px;
-      font-size: 10px;
-      color: var(--muted);
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
-  <div class="bg-backdrop" aria-hidden="true"></div>
+  <div class="bg-waves"></div>
 
-  <svg class="bg-waves" viewBox="0 0 800 1200" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M-80 350 Q 220 270, 450 360 T 880 325 L 880 365 Q 450 400, 220 310 T -80 390 Z" fill="rgba(216,180,254,0.13)" />
-    <path d="M-80 670 Q 220 590, 450 680 T 880 645 L 880 682 Q 450 717, 220 627 T -80 707 Z" fill="rgba(192,132,252,0.11)" />
-    <path d="M-80 985 Q 220 905, 450 995 T 880 960 L 880 992 Q 450 1027, 220 937 T -80 1017 Z" fill="rgba(233,213,255,0.10)" />
-  </svg>
+  <div class="container">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-brand">NAO EXTENSIONS</div>
+      <div class="topbar-tag">Internal Clan</div>
+    </header>
 
-  <div class="wrap">
-    <div class="topbar">
-      <strong>NAO EXTENSIONS</strong>
-      <span>Internal Clan</span>
-    </div>
-
-    <section class="hero" id="top">
-      <svg class="hero-deco" viewBox="0 0 680 420" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <radialGradient id="heroGlow" cx="50%" cy="32%" r="55%">
-            <stop offset="0%" stop-color="rgba(226,189,255,0.32)" />
-            <stop offset="100%" stop-color="rgba(37,3,53,0)" />
-          </radialGradient>
-        </defs>
-        <rect width="680" height="420" fill="url(#heroGlow)" />
-        <path d="M-20 185 Q 170 110, 340 182 T 700 162" fill="none" stroke="rgba(243,232,255,0.38)" stroke-width="1.8" />
-        <path d="M-20 212 Q 190 148, 360 205 T 700 190" fill="none" stroke="rgba(216,180,254,0.20)" stroke-width="1.2" />
-        <path d="M74 176 Q 112 142, 132 184 Q 96 196, 74 176 Z" fill="rgba(248,244,255,0.16)" />
-        <path d="M604 166 Q 574 136, 558 174 Q 586 186, 604 166 Z" fill="rgba(248,244,255,0.14)" />
-        <circle cx="155" cy="96" r="2.2" fill="rgba(248,244,255,0.55)" />
-        <circle cx="525" cy="112" r="2.5" fill="rgba(248,244,255,0.50)" />
-        <circle cx="340" cy="48" r="1.8" fill="rgba(248,244,255,0.45)" />
-      </svg>
-
-      <div class="character-layer" id="charLayer">
-        <img class="character-img" id="charImg" src="" alt="Columbina Hyposelenia" />
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-img-wrap">
+        <!-- Ganti src dengan link gambar karakter milikmu -->
+        <img src="assets/character.png" alt="NAO Character" />
       </div>
-      <div class="tag">Personal project by Kayycure</div>
-      <h1>
-        Ekstension <span class="hl-purple">KonMik</span> Khusus<br />
-        Member <span class="hl-purple">Clan Nara Onyx</span>
+
+      <div class="author-pill">Personal project by Kayycure</div>
+
+      <h1 class="hero-title">
+        Ekstension <span>KonMik</span> Khusus<br />
+        Member <span>Clan Nara Onyx</span>
       </h1>
-      <div class="cta-group">
-        <a class="cta-btn cta-primary" href="#list">Explore Extensions</a>
-        <a class="cta-btn cta-secondary" href="https://chat.whatsapp.com/KAyWbIdotQz0yYkK1JhjeA" target="_blank" rel="noopener">Chat with Me</a>
+
+      <div class="hero-actions">
+        <a href="#extensions" class="btn btn-primary">Explore Extensions</a>
+        <a href="https://wa.me/628xxxxxxxxxx" target="_blank" rel="noopener" class="btn btn-secondary">Chat with Me</a>
       </div>
-      <div class="stats">
-        <div class="stat"><strong id="cAll">00</strong><span>Extensions</span></div>
-        <div class="stat"><strong id="cComic">00</strong><span>Komik</span></div>
-        <div class="stat"><strong id="cNovel">00</strong><span>Novel</span></div>
+
+      <!-- 3 Kotak Statistik Ideal -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-number">04</div>
+          <div class="stat-label">Extensions</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">04</div>
+          <div class="stat-label">Komik</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">00</div>
+          <div class="stat-label">Novel</div>
+        </div>
       </div>
     </section>
 
-    <div class="catalog-wrap" id="list">
-      <section class="grid"></section>
-    </div>
+    <!-- Daftar 4 Kartu Ekstensi -->
+    <main id="extensions" class="extensions-section"></main>
   </div>
 
-  <script>
-    const CHARACTER_URL = "https://i.postimg.cc/QMTzrbqH/Columbina-Hyposelenia-Full.webp";
+  <div id="toast" class="toast">URL berhasil disalin!</div>
 
-    const EXTENSIONS = [
+  <script>
+    const extensions = [
       {
         name: "KomikAsia",
-        author: "Kayycure",
-        type: "komik",
-        active: true,
+        author: "By Kayycure",
         desc: "Ekstension buatan Kayycure untuk KomikAsia",
-        icon: "https://i.postimg.cc/tJ5kRxKD/1797956272452.png",
-        rawUrl: "https://raw.githubusercontent.com/Kayycure/konmik-komikasia/refs/heads/main/komikasia.js",
-        sourceUrl: "https://github.com/Kayycure/konmik-komikasia",
-        siteUrl: "https://example.com"
+        tag: "#Komik",
+        icon: "assets/komikasia.png",
+        url: "https://example.com/komikasia",
+        sourceUrl: "https://github.com/ayycure",
+        websiteUrl: "https://komikasia.example.com"
       },
       {
         name: "KomikWeb",
-        author: "Kayycure",
-        type: "komik",
-        active: true,
+        author: "By Kayycure",
         desc: "Ekstension buatan Kayycure untuk Komikweb",
-        icon: "https://i.postimg.cc/43z0cmVf/1797956208239.png",
-        rawUrl: "https://raw.githubusercontent.com/Kayycure/konmik-komikweb/refs/heads/main/komikweb.js",
-        sourceUrl: "https://github.com/Kayycure/REPO",
-        siteUrl: "https://example.com"
+        tag: "#Komik",
+        icon: "assets/komikweb.png",
+        url: "https://example.com/komikweb",
+        sourceUrl: "https://github.com/ayycure",
+        websiteUrl: "https://komikweb.example.com"
       },
       {
         name: "LumosKomik",
-        author: "Kayycure",
-        type: "komik",
-        active: true,
+        author: "By Kayycure",
         desc: "Ekstension buatan Kayycure untuk LumosKomik",
-        icon: "https://lms.imgsvr.my.id/site-icon/JIvDoypQPySSuG.webp",
-        rawUrl: "https://raw.githubusercontent.com/Kayycure/konmik-lumoskomik/refs/heads/main/lumoskomik.js",
-        sourceUrl: "https://github.com/Kayycure/REPO",
-        siteUrl: "https://example.com"
+        tag: "#Komik",
+        icon: "assets/lumoskomik.png",
+        url: "https://example.com/lumoskomik",
+        sourceUrl: "https://github.com/ayycure",
+        websiteUrl: "https://lumoskomik.example.com"
       },
       {
         name: "BacaKomik",
-        author: "Kayycure",
-        type: "komik",
-        active: true,
+        author: "By Kayycure",
         desc: "Ekstension buatan Kayycure untuk BacaKomik",
-        icon: "https://bacakomik.cx/wp-content/uploads/2023/11/Ikon-HD-Bacakomik-e1700846109308.png",
-        rawUrl: "https://raw.githubusercontent.com/Kayycure/konmik-bacakomik/refs/heads/main/bacakomik.js",
-        sourceUrl: "https://github.com/Kayycure/REPO",
-        siteUrl: "https://example.com"
+        tag: "#Komik",
+        icon: "assets/bacakomik.png",
+        url: "https://example.com/bacakomik",
+        sourceUrl: "https://github.com/ayycure",
+        websiteUrl: "https://bacakomik.example.com"
       }
     ];
 
-    const COPY_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
-    const EXT_ICON = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 14L21 3"/><path d="M21 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/></svg>`;
+    const listEl = document.getElementById("extensions");
+    const toastEl = document.getElementById("toast");
 
-    const charImg = document.getElementById("charImg");
-    const charLayer = document.getElementById("charLayer");
-    if (CHARACTER_URL) {
-      charImg.src = CHARACTER_URL;
-    } else {
-      charLayer.style.display = "none";
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.add("show");
+      setTimeout(() => toastEl.classList.remove("show"), 2000);
     }
 
-    const pad = (n) => String(n).padStart(2, "0");
-    document.getElementById("cAll").textContent = pad(EXTENSIONS.length);
-    document.getElementById("cComic").textContent = pad(EXTENSIONS.filter(e => e.type === "komik").length);
-    document.getElementById("cNovel").textContent = pad(EXTENSIONS.filter(e => e.type === "novel").length);
+    function copyUrl(url) {
+      navigator.clipboard.writeText(url)
+        .then(() => showToast("URL berhasil disalin!"))
+        .catch(() => showToast("Gagal menyalin URL"));
+    }
 
-    const list = document.querySelector("#list .grid");
-    EXTENSIONS.forEach((ext) => {
-      const card = document.createElement("article");
-      card.className = "card";
-      card.innerHTML = `
-        <div class="card-head">
-          <div class="icon-box">
-            <img class="icon" src="${ext.icon}" alt="${ext.name}" />
+    listEl.innerHTML = extensions.map(ext => `
+      <article class="ext-card">
+        <div class="ext-header">
+          <div class="ext-icon">
+            <img src="${ext.icon}" alt="${ext.name}" onerror="this.src='https://placehold.co/100x100/301945/ffffff?text=${ext.name[0]}'" />
           </div>
-          <div class="meta-pills">
-            <span class="pill">Official NAO</span>
-            <span class="status">
-              <span class="dot ${ext.active ? "" : "off"}"></span>
-              <span>${ext.active ? "On" : "Off"}</span>
-            </span>
+          <div class="ext-badges">
+            <span class="badge-official">Official NAO</span>
+            <span class="badge-status"><span class="status-dot"></span>On</span>
           </div>
         </div>
-        <div>
-          <div class="name">${ext.name}</div>
-          <div class="by">by ${ext.author}</div>
+
+        <h2 class="ext-title">${ext.name}</h2>
+        <div class="ext-author">${ext.author}</div>
+        <p class="ext-desc">${ext.desc}</p>
+        <span class="ext-tag">${ext.tag}</span>
+
+        <div class="ext-actions">
+          <button type="button" class="btn-card btn-copy" onclick="copyUrl('${ext.url}')">
+            Copy URL
+          </button>
+          <a href="${ext.sourceUrl}" target="_blank" rel="noopener" class="btn-card btn-source">
+            Source
+          </a>
         </div>
-        <p class="desc">${ext.desc}</p>
-        <span class="type-badge">#${ext.type === "novel" ? "Novel" : "Komik"}</span>
-        <div class="btns">
-          <button class="btn btn-copy" type="button">${COPY_ICON}<span class="copy-label">Copy URL</span></button>
-          <a class="btn-link" href="${ext.sourceUrl}" target="_blank" rel="noopener">${EXT_ICON}<span>Source</span></a>
-          <a class="btn-link btn-full" href="${ext.siteUrl}" target="_blank" rel="noopener">${EXT_ICON}<span>Visit Website</span></a>
-        </div>
-      `;
-      const copyBtn = card.querySelector(".btn-copy");
-      const copyLabel = card.querySelector(".copy-label");
-      copyBtn.addEventListener("click", async () => {
-        try {
-          await navigator.clipboard.writeText(ext.rawUrl);
-          copyLabel.textContent = "Copied!";
-          setTimeout(() => (copyLabel.textContent = "Copy URL"), 1500);
-        } catch {
-          prompt("Salin URL ekstensi:", ext.rawUrl);
-        }
-      });
-      list.appendChild(card);
-    });
+
+        <a href="${ext.websiteUrl}" target="_blank" rel="noopener" class="btn-visit">
+          Visit Website ↗
+        </a>
+      </article>
+    `).join("");
   </script>
 </body>
 </html>
