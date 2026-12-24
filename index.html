@@ -59,6 +59,7 @@
       background: rgba(48, 25, 69, 0.58); border: 1px solid var(--border);
       border-radius: 12px; padding: 8px 12px; margin-bottom: 14px; font-size: 12px;
       backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
 
     .hero {
@@ -100,19 +101,19 @@
       pointer-events: none;
     }
 
-    /* Ukuran ideal untuk "Personal project by Kayycure" */
     .tag {
       display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.25px;
-      padding: 5px 14px;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.4px;
+      padding: 3.5px 11px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      color: #f3e8ff;
-      margin-bottom: 10px;
-      backdrop-filter: blur(8px);
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.16), rgba(48, 25, 69, 0.32));
+      border: 1px solid rgba(226, 200, 255, 0.22);
+      color: rgba(243, 232, 255, 0.88);
+      margin-bottom: 9px;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
 
     h1 {
@@ -163,13 +164,21 @@
       gap: 7px;
     }
 
-    /* Transparan ~50% (kotak merah atas) */
     .stat {
-      background: rgba(37, 3, 53, 0.5);
-      border: 1px solid rgba(226, 200, 255, 0.22);
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(
+        155deg,
+        rgba(168, 85, 247, 0.18) 0%,
+        rgba(48, 25, 69, 0.28) 55%,
+        rgba(20, 2, 32, 0.34) 100%
+      );
+      border: 1px solid rgba(226, 200, 255, 0.26);
       border-radius: 12px;
       padding: 8px 4px;
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(12px) saturate(145%);
+      -webkit-backdrop-filter: blur(12px) saturate(145%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
     .stat strong { display: block; font-size: 16px; }
     .stat span { font-size: 10px; color: var(--muted); }
@@ -188,7 +197,6 @@
       gap: 8px;
     }
 
-    /* Transparan ~50% (kotak merah bawah) */
     .card {
       background: rgba(37, 3, 53, 0.5);
       border: 1px solid rgba(226, 200, 255, 0.22);
@@ -199,6 +207,7 @@
       gap: 6px;
       min-width: 0;
       backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
 
     .card-head {
@@ -208,7 +217,6 @@
       gap: 4px;
     }
 
-    /* Kotak icon transparan mengikuti kartu */
     .icon-box {
       width: 30px;
       height: 30px;
